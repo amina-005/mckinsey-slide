@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rare Earths Slide</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+  }
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    padding: 20px 40px 10px 40px;
+    border-bottom: 2px solid #eee;
+  }
+  .title {
+    font-size: 26px;
+    font-weight: bold;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: #1f3c88;
+    font-weight: 600;
+  }
+  .content {
+    flex: 1;
+    display: flex;
+  }
+  .sidebar {
+    width: 25%;
+    padding: 30px;
+    background: #f7f9fc;
+  }
+  .main {
+    width: 75%;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  canvas {
+    flex: 1;
+  }
+
+  /* 🔵 Полоска стадий */
+  .stage-bar {
+    display: flex;
+    height: 40px;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+    color: #000;
+  }
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #ddd;
+  }
+
+  /* пропорции интервалов */
+  .drilling { flex: 2; background: #dbe5f1; }
+  .pre { flex: 2; background: #e7eef7; }
+  .feas { flex: 2; background: #f0f4fa; }
+  .construction { flex: 3; background: #f7f9fc; }
+  .ramp { flex: 1; background: #ffffff; border-right: none; }
+
+  .footer {
+    padding: 10px;
+    font-size: 12px;
+    color: #555;
+    text-align: right;
+    border-top: 1px solid #eee;
+  }
+.callout {
+  position: absolute;
+  top: 80px;
+  right: 180px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 14px;
+  z-index: 10;
+  }
+</style>
+</head>
+
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div class="title">
+      Innovation is key to overcome scarcity issues in rare raw materials
+    </div>
+    <div class="subtitle">
+      Long-term industry sustainability requires additional projects at later stages of the project pipeline
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="sidebar">
+      <h3>Levers to drive change</h3>
+      <ul>
+        <li>Effective management systems</li>
+        <li>Operational excellence</li>
+        <li>Innovation across the whole supply chain</li>
+        <li>Capacity building</li>
+      </ul>
+    </div>
+
+    <div class="main">
+      <canvas id="bubbleChart"></canvas>
+
+      <!-- 🔽 Полоска стадий (правильный порядок) -->
+      <div class="stage-bar">
+        <div class="stage drilling">Drilling</div>
+        <div class="stage pre">Pre-feasibility</div>
+        <div class="stage feas">Feasibility</div>
+        <div class="stage construction">Construction</div>
+        <div class="stage ramp">Ramp-up</div>
+      </div>
+
+      <div class="callout">
+        Two large projects close to production,<br>
+        focused on light rare earths
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Source: Technology Metals Research, expert interviews (McKinsey & Company)
+  </div>
+
+</div>
+
+<script>
+const transformX = x => 14 - x;
+
+new Chart(document.getElementById('bubbleChart'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      {
+        label: 'Light rare earths',
+        backgroundColor: 'rgba(100, 149, 237, 0.6)',
+        data: [
+          {x: transformX(2), y: 9.5, r: 20, label: 'Mount Weld'},
+          {x: transformX(3), y: 6.5, r: 18, label: 'Mountain Pass'},
+          {x: transformX(6), y: 3, r: 15, label: 'Strange Lake'},
+          {x: transformX(7), y: 2, r: 25, label: 'Niobec'},
+          {x: transformX(9), y: 1.5, r: 22, label: 'Nechalacho'},
+          {x: transformX(10), y: 2.5, r: 18, label: 'Ngualla'}
+        ]
+      },
+      {
+        label: 'Heavy rare earths',
+        backgroundColor: 'rgba(0, 51, 153, 0.8)',
+        data: [
+          {x: transformX(4), y: 1.2, r: 10, label: 'Dubo'},
+          {x: transformX(11), y: 4, r: 12, label: 'Araxá'}
+        ]
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.raw.label + 
+              ' (Grade: ' + context.raw.y + ')';
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        min: 1,
+        max: 13,
+        ticks: {
+          display: false
+        },
+        title: {
+          display: false
+        }
+      },
+      y: {
+        title: {
+          display: true,
+          text: 'Ore Grade (% TREO)'
+        },
+        min: 0,
+        max: 10
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
